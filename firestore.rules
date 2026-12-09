@@ -22,7 +22,7 @@ service cloud.firestore {
         && request.auth.token.email_verified == true
         && (
           // ↓↓↓ Admin email(lar)ingizni shu yerga yozing (kichik harflarda) ↓↓↓
-          email() in ['admin@example.com']
+          email() in ['mirzayevxusan2007@gmail.com']
           || exists(/databases/$(database)/documents/admins/$(email()))
         );
     }

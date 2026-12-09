@@ -20,7 +20,7 @@ export const firebaseConfig = {
 // orqali tekshiriladi. Yangi admin qo'shishning eng oson yo'li — `admins` kolleksiyasiga
 // hujjat qo'shish (docs/QOLLANMA.md, 8-qadam).
 export const ADMIN_EMAILS = [
-  'admin@example.com'
+  'mirzayevxusan2007@gmail.com'
 ];
 
 // Rasm yuklash (Cloud Storage). Yangi Firebase loyihalarida Storage faqat

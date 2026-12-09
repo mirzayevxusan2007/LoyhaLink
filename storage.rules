@@ -16,7 +16,7 @@ service firebase.storage {
         && request.auth.token.email_verified == true
         && (
           // ↓↓↓ firestore.rules'dagi bilan bir xil ro'yxat ↓↓↓
-          request.auth.token.email.lower() in ['admin@example.com']
+          request.auth.token.email.lower() in ['mirzayevxusan2007@gmail.com']
           || firestore.exists(/databases/(default)/documents/admins/$(request.auth.token.email.lower()))
         );
     }
