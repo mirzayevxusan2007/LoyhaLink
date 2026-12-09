@@ -6,12 +6,12 @@
 // Eslatma: bu kalitlar maxfiy emas — xavfsizlikni firestore.rules / storage.rules ta'minlaydi.
 // ============================================================
 export const firebaseConfig = {
-  apiKey: 'AIzaSyAEZbGPzfOO-2fqNwj8d3wIyDpTPYR99IE',
-  authDomain: 'loyhalink.firebaseapp.com',
-  projectId: 'loyhalink',
-  storageBucket: 'loyhalink.firebasestorage.app',
-  messagingSenderId: '446501153505',
-  appId: '1:446501153505:web:cd2fb92cec3e3fdedee5a0'
+  apiKey: 'AIzaSyDamMA_WF5gdT4N_2ZyHtKm-ZK734C9NXg',
+  authDomain: 'loyhalink-app.firebaseapp.com',
+  projectId: 'loyhalink-app',
+  storageBucket: 'loyhalink-app.firebasestorage.app',
+  messagingSenderId: '60540219915',
+  appId: '1:60540219915:web:6dff40d6ccfda9d3e68d0e'
 };
 
 // Admin email manzillari (kichik harflarda).
