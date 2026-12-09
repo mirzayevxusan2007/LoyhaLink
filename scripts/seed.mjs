@@ -7,6 +7,7 @@
 //   node scripts/seed.mjs --key ./serviceAccount.json --admin siz@gmail.com   # + adminni ro'yxatga olish
 //   node scripts/seed.mjs --key ./serviceAccount.json --clear      # namunalarni o'chirish
 //   node scripts/seed.mjs --emulator                               # mahalliy emulyatorga
+//   node seed.mjs --project loyhalink                              # Google Cloud Shell'da (kalitsiz)
 //
 // serviceAccount.json: Firebase Console → Project settings → Service accounts →
 // "Generate new private key". Bu fayl MAXFIY — hech qachon GitHub'ga yuklamang!
@@ -14,7 +15,7 @@
 // tushirish xavfsiz (mavjudlari yangilanadi, dublikat yaratilmaydi).
 // ============================================================
 import { readFileSync } from 'node:fs';
-import { initializeApp, cert } from 'firebase-admin/app';
+import { initializeApp, cert, applicationDefault } from 'firebase-admin/app';
 import { getFirestore, Timestamp, FieldValue } from 'firebase-admin/firestore';
 
 const args = process.argv.slice(2);
@@ -24,10 +25,13 @@ const value = name => { const i = args.indexOf(`--${name}`); return i >= 0 ? arg
 if (flag('emulator')) {
   process.env.FIRESTORE_EMULATOR_HOST ||= '127.0.0.1:8080';
   initializeApp({ projectId: value('project') || 'demo-loyhalink' });
+} else if (!value('key') && value('project')) {
+  // Google Cloud Shell: kalit faylisiz, kirgan Google hisobi orqali (Application Default Credentials)
+  initializeApp({ credential: applicationDefault(), projectId: value('project') });
 } else {
   const keyPath = value('key') || process.env.GOOGLE_APPLICATION_CREDENTIALS;
   if (!keyPath) {
-    console.error('Xato: --key ./serviceAccount.json ko‘rsating (docs/QOLLANMA.md, 7-qadam).');
+    console.error('Xato: --key ./serviceAccount.json yoki (Cloud Shell’da) --project PROJECT_ID ko‘rsating.');
     process.exit(1);
   }
   const key = JSON.parse(readFileSync(keyPath, 'utf8'));
