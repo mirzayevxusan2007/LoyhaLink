@@ -6,12 +6,12 @@
 // Eslatma: bu kalitlar maxfiy emas — xavfsizlikni firestore.rules / storage.rules ta'minlaydi.
 // ============================================================
 export const firebaseConfig = {
-  apiKey: 'YOUR_API_KEY',
-  authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
-  projectId: 'YOUR_PROJECT_ID',
-  storageBucket: 'YOUR_PROJECT_ID.firebasestorage.app',
-  messagingSenderId: 'YOUR_SENDER_ID',
-  appId: 'YOUR_APP_ID'
+  apiKey: 'AIzaSyAEZbGPzfOO-2fqNwj8d3wIyDpTPYR99IE',
+  authDomain: 'loyhalink.firebaseapp.com',
+  projectId: 'loyhalink',
+  storageBucket: 'loyhalink.firebasestorage.app',
+  messagingSenderId: '446501153505',
+  appId: '1:446501153505:web:cd2fb92cec3e3fdedee5a0'
 };
 
 // Admin email manzillari (kichik harflarda).
@@ -27,7 +27,7 @@ export const ADMIN_EMAILS = [
 // Blaze (to'lov kartasi ulangan, bepul limitli) tarifda ishlaydi.
 // Agar Storage yoqilmagan bo'lsa, `false` qiling — formalarda rasm maydoni yashiriladi
 // va e'lonlar standart muqova bilan ko'rsatiladi.
-export const STORAGE_ENABLED = true;
+export const STORAGE_ENABLED = false; // Spark (bepul) tarif: rasm yuklash o'chiq
 
 // Mahalliy emulyator rejimi: projectId "demo-" bilan boshlansa, Firebase emulyatorlariga ulanadi.
 export const USE_EMULATORS = firebaseConfig.projectId.startsWith('demo-');
