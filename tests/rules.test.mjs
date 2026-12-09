@@ -4,6 +4,7 @@
 // ============================================================
 import { test, before, after, beforeEach } from 'node:test';
 import { readFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
 import {
   doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, collection, query, where, writeBatch, serverTimestamp, Timestamp
@@ -55,8 +56,8 @@ async function seed(path, data) {
 before(async () => {
   env = await initializeTestEnvironment({
     projectId: 'demo-loyhalink',
-    firestore: { rules: readFileSync('firestore.rules', 'utf8'), host: '127.0.0.1', port: 8080 },
-    storage: { rules: readFileSync('storage.rules', 'utf8'), host: '127.0.0.1', port: 9199 }
+    firestore: { rules: readFileSync('firestore.rules', 'utf8').replaceAll('mirzayevxusan2007@gmail.com', ADMIN_EMAIL), host: '127.0.0.1', port: 8080 },
+    storage: { rules: readFileSync('storage.rules', 'utf8').replaceAll('mirzayevxusan2007@gmail.com', ADMIN_EMAIL), host: '127.0.0.1', port: 9199 }
   });
 });
 after(async () => { await env?.cleanup(); });
@@ -211,4 +212,23 @@ test('storage: faqat o‘z papkasiga, ≤2 MB, jpg/png/webp', async () => {
   await assertFails(uploadBytes(ref(st(null), 'uploads/alice/projects/abcdefghij0123456784.png'), png(100), { contentType: 'image/png' }));
   await assertFails(deleteObject(ref(st(BOB), 'uploads/alice/projects/abcdefghij0123456789.png')));
   await assertSucceeds(deleteObject(ref(st(ADMIN), 'uploads/alice/projects/abcdefghij0123456789.png')));
+});
+
+// ---------------- NAMUNA (admin paneldagi tugma) ----------------
+import { buildSamples } from '../js/seed-data.js';
+
+test('namuna: admin batch bilan qo‘shadi/o‘chiradi; oddiy foydalanuvchi qo‘sha olmaydi', async () => {
+  const samples = buildSamples({ now: () => serverTimestamp(), daysFromNow: future });
+  const adm = db(ADMIN);
+  const b = writeBatch(adm);
+  for (const { col, id, data } of samples) b.set(doc(adm, col, id), data);
+  await assertSucceeds(b.commit());
+  await assertSucceeds(getDoc(doc(db(null), 'projects', 'namuna-pj-1')));
+  const one = samples.find(s => s.col === 'products');
+  await assertFails(setDoc(doc(db(ALICE), 'products', 'namuna-x'), one.data));
+  await assertFails(setDoc(doc(db(FAKE_ADMIN), 'products', 'namuna-x'), one.data));
+  await assertFails(setDoc(doc(db(ADMIN), 'products', 'oddiy-id'), one.data));
+  const snap = await getDocs(query(collection(db(ADMIN), 'talents'), where('isSample', '==', true)));
+  assert.equal(snap.size, 4);
+  await assertSucceeds(deleteDoc(doc(db(ADMIN), 'talents', 'namuna-tl-1')));
 });

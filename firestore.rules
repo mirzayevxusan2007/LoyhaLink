@@ -17,6 +17,14 @@ service cloud.firestore {
     function uid() { return request.auth.uid; }
     function email() { return request.auth.token.email.lower(); }
 
+    // NAMUNA e'lon: faqat admin, id 'namuna-' bilan boshlanadi, ownerUid 'namuna', darhol approved
+    function isSampleByAdmin(id) {
+      return isAdmin() && id.matches('^namuna-.*')
+        && request.resource.data.isSample == true
+        && request.resource.data.ownerUid == 'namuna'
+        && request.resource.data.status == 'approved';
+    }
+
     function isAdmin() {
       return signedIn()
         && request.auth.token.email_verified == true
@@ -106,6 +114,8 @@ service cloud.firestore {
     match /projects/{id} {
       allow read: if canReadListing();
       allow create: if signedIn() && validProject(request.resource.data) && limitTouched('submit', 'projects', id);
+      // Admin NAMUNA (isSample) e'lonlarni admin paneldan qo'sha oladi
+      allow create: if isSampleByAdmin(id);
       allow update: if validAdminUpdate();
       allow delete: if canDeleteListing();
 
@@ -143,6 +153,8 @@ service cloud.firestore {
     match /products/{id} {
       allow read: if canReadListing();
       allow create: if signedIn() && validProduct(request.resource.data) && limitTouched('submit', 'products', id);
+      // Admin NAMUNA (isSample) e'lonlarni admin paneldan qo'sha oladi
+      allow create: if isSampleByAdmin(id);
       allow update: if validAdminUpdate();
       allow delete: if canDeleteListing();
 
@@ -165,6 +177,8 @@ service cloud.firestore {
     match /talents/{id} {
       allow read: if canReadListing();
       allow create: if signedIn() && validTalent(request.resource.data) && limitTouched('submit', 'talents', id);
+      // Admin NAMUNA (isSample) e'lonlarni admin paneldan qo'sha oladi
+      allow create: if isSampleByAdmin(id);
       allow update: if validAdminUpdate();
       allow delete: if canDeleteListing();
 

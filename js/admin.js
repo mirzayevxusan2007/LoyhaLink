@@ -13,6 +13,7 @@ import { $, $$, el, clean, money, fmtDate, toDate, toast, errorText, setBusy, im
 import { initModal, openModal, closeModal } from './modal.js';
 import { initAuth, onUserChange, openSignIn, logout } from './auth.js';
 import { imageSrc } from './data.js';
+import { buildSamples } from './seed-data.js';
 
 initModal();
 
@@ -103,8 +104,57 @@ async function renderStats() {
         el('thead', {}, el('tr', {}, ['Bo‘lim', 'Kutilmoqda', 'Tasdiqlangan', 'Rad etilgan'].map(h => el('th', { text: h })))),
         el('tbody', {}, LISTING_COLS.map(col => el('tr', {},
           el('td', {}, el('button', { class: 'link-btn', type: 'button', onclick: () => showTab(col), text: TYPE_LABELS[col] + 'lar' })),
-          el('td', { text: n(col, 'pending') }), el('td', { text: n(col, 'approved') }), el('td', { text: n(col, 'rejected') }))))));
+          el('td', { text: n(col, 'pending') }), el('td', { text: n(col, 'approved') }), el('td', { text: n(col, 'rejected') }))))),
+      samplesPanel());
   } catch (err) { box.replaceChildren(el('div', { class: 'empty-state', text: errorText(err) })); }
+}
+
+// ---------- NAMUNA e'lonlar (terminalsiz, telefondan ham) ----------
+function samplesPanel() {
+  const addBtn = el('button', { class: 'btn btn-primary btn-sm', type: 'button', text: 'NAMUNA e‘lonlarni qo‘shish' });
+  const delBtn = el('button', { class: 'btn btn-text btn-sm danger', type: 'button', text: 'NAMUNA e‘lonlarni o‘chirish' });
+  addBtn.onclick = () => addSamples(addBtn);
+  delBtn.onclick = () => removeSamples(delBtn);
+  return el('div', { class: 'admin-samples' },
+    el('h3', { text: 'NAMUNA e‘lonlar' }),
+    el('p', { class: 'muted', text: 'Saytni bo‘sh ko‘rsatmaslik uchun 16 ta namuna (mahsulot, loyiha, mutaxassis) qo‘shiladi. Ular “NAMUNA” belgisi bilan chiqadi va istalgan vaqtda o‘chiriladi.' }),
+    el('div', { class: 'admin-actions' }, addBtn, delBtn));
+}
+
+async function addSamples(button) {
+  setBusy(button, true);
+  try {
+    const samples = buildSamples({
+      now: () => serverTimestamp(),
+      daysFromNow: d => Timestamp.fromDate(new Date(Date.now() + d * 86400000))
+    });
+    const batch = writeBatch(db);
+    for (const { col, id, data } of samples) batch.set(doc(db, col, id), data);
+    await batch.commit();
+    state.cache = {};
+    toast(`${samples.length} ta NAMUNA e‘lon qo‘shildi`);
+    renderStats();
+  } catch (err) { toast(errorText(err), 'error'); }
+  finally { setBusy(button, false); }
+}
+
+async function removeSamples(button) {
+  if (!confirm('Barcha NAMUNA e‘lonlar o‘chirilsinmi?')) return;
+  setBusy(button, true);
+  try {
+    let total = 0;
+    for (const col of LISTING_COLS) {
+      const snap = await getDocs(query(collection(db, col), where('isSample', '==', true)));
+      const batch = writeBatch(db);
+      snap.forEach(d => batch.delete(d.ref));
+      if (!snap.empty) await batch.commit();
+      total += snap.size;
+    }
+    state.cache = {};
+    toast(`${total} ta NAMUNA e‘lon o‘chirildi`);
+    renderStats();
+  } catch (err) { toast(errorText(err), 'error'); }
+  finally { setBusy(button, false); }
 }
 
 // ---------- Filtrlar paneli ----------
