@@ -99,3 +99,4 @@
 .brand-symbol img{width:23px;height:23px}
 .detail-hero{background:#18183b}
 .detail-hero.image-fallback{background:radial-gradient(circle at 80% 15%,rgba(132,101,255,.32),transparent 33%),linear-gradient(135deg,#24204e,#11122f)}
+[hidden]{display:none!important}

@@ -5,6 +5,7 @@
 .admin-user{font-size:11px;color:#aaa8c9;gap:10px}
 
 .admin-gate{display:grid;place-items:center;min-height:50vh}
+[hidden]{display:none!important}
 .admin-gate-card{max-width:560px;text-align:center;display:grid;gap:14px;justify-items:center;background:linear-gradient(145deg,rgba(27,26,62,.92),rgba(16,16,41,.96));border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:36px 28px}
 .admin-gate-card .section-copy{margin:0}
 .admin-tabs{margin-bottom:22px}
