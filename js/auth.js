@@ -18,22 +18,35 @@ export function onUserChange(fn) { listeners.add(fn); return () => listeners.del
 
 // Profil hujjati mavjud bo'lmasa yaratadi. Kirish faqat rozilik oynasi orqali amalga
 // oshirilgani uchun, profil yaratilishi rozilik berilganini bildiradi.
-async function ensureProfile(user, { touchLogin = false } = {}) {
+// Profilni bir marta yaratish. Kirishdan keyin bu funksiya bir vaqtda ikki joydan
+// chaqiriladi (kirish tugmasi va onAuthStateChanged) — ikkinchi yozuv qoidalarda
+// "update" sifatida rad etilmasligi uchun bitta umumiy Promise ishlatiladi.
+let profileJob = null; // { uid, promise }
+
+async function createProfileIfMissing(user) {
   const ref = doc(db, 'users', user.uid);
   const snap = await getDoc(ref);
-  if (!snap.exists()) {
-    await setDoc(ref, {
-      name: clean(user.displayName || '', 100),
-      email: String(user.email || '').toLowerCase(),
-      photoURL: user.photoURL && user.photoURL.length < 1000 ? user.photoURL : null,
-      createdAt: serverTimestamp(),
-      consentAt: serverTimestamp(),
-      consentVersion: CONSENT_VERSION,
-      lastLoginAt: serverTimestamp()
-    });
-  } else if (touchLogin) {
-    await updateDoc(ref, { lastLoginAt: serverTimestamp() });
+  if (snap.exists()) return false;
+  await setDoc(ref, {
+    name: clean(user.displayName || '', 100),
+    email: String(user.email || '').toLowerCase(),
+    photoURL: user.photoURL && user.photoURL.length < 1000 ? user.photoURL : null,
+    createdAt: serverTimestamp(),
+    consentAt: serverTimestamp(),
+    consentVersion: CONSENT_VERSION,
+    lastLoginAt: serverTimestamp()
+  });
+  return true;
+}
+
+async function ensureProfile(user, { touchLogin = false } = {}) {
+  if (!profileJob || profileJob.uid !== user.uid) {
+    const promise = createProfileIfMissing(user);
+    profileJob = { uid: user.uid, promise };
+    promise.catch(() => { if (profileJob?.promise === promise) profileJob = null; }); // xatoda keyingi safar qayta urinadi
   }
+  const created = await profileJob.promise;
+  if (!created && touchLogin) await updateDoc(doc(db, 'users', user.uid), { lastLoginAt: serverTimestamp() });
 }
 
 export function initAuth() {
@@ -57,7 +70,9 @@ async function doGoogleSignIn() {
   provider.setCustomParameters({ prompt: 'select_account' });
   try {
     const result = await signInWithPopup(auth, provider);
-    await ensureProfile(result.user, { touchLogin: true });
+    // Profil xatosi kirishni buzmasin (kirish baribir muvaffaqiyatli)
+    try { await ensureProfile(result.user, { touchLogin: true }); }
+    catch (e) { console.warn('Profilni yangilab bo‘lmadi:', e?.code); }
     return result.user;
   } catch (err) {
     if (err?.code === 'auth/popup-blocked' || err?.code === 'auth/operation-not-supported-in-this-environment') {
