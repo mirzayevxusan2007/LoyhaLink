@@ -1,0 +1,42 @@
+rules_version = '2';
+
+// ============================================================
+// LOYHALINK — Cloud Storage xavfsizlik qoidalari
+//  • Rasm faqat uploads/{uid}/{projects|products}/{fayl} yo'liga, faqat egasi tomonidan yuklanadi.
+//  • Faqat JPG/PNG/WEBP, hajmi ≤ 2 MB.
+//  • Rasmlar ommaga o'qiladi (kartalarda ko'rsatish uchun); fayl nomi tasodifiy ID.
+//  • O'chirish: egasi yoki admin. Admin tekshiruvi Firestore'dagi `admins` kolleksiyasidan ham o'qiladi
+//    (birinchi deploy'da Firebase CLI ruxsat so'rasa — "Yes" deb javob bering).
+// ============================================================
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && (
+          // ↓↓↓ firestore.rules'dagi bilan bir xil ro'yxat ↓↓↓
+          request.auth.token.email.lower() in ['admin@example.com']
+          || firestore.exists(/databases/(default)/documents/admins/$(request.auth.token.email.lower()))
+        );
+    }
+
+    match /uploads/{userId}/{folder}/{fileName} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && folder in ['projects', 'products']
+        && fileName.matches('[A-Za-z0-9]{15,40}[.](jpg|png|webp)')
+        && request.resource.size <= 2 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)')
+        // kengaytma va MIME turi mos bo'lishi kerak
+        && ((fileName.matches('.*[.]jpg') && request.resource.contentType == 'image/jpeg')
+          || (fileName.matches('.*[.]png') && request.resource.contentType == 'image/png')
+          || (fileName.matches('.*[.]webp') && request.resource.contentType == 'image/webp'));
+      allow update: if false;   // yuklangan rasm almashtirilmaydi
+      allow delete: if request.auth != null && (request.auth.uid == userId || isAdmin());
+    }
+
+    // Boshqa barcha yo'llar yopiq (standart holatda ham yopiq)
+  }
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://firebasestorage.googleapis.com; frame-src 'self' https://*.firebaseapp.com https://*.web.app https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09091d">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Admin panel — LOYHALINK</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script type="module" src="js/admin.js"></script>
+</head>
+<body class="admin-body">
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand" aria-label="LOYHALINK bosh sahifa">
+        <span class="brand-symbol"><img src="assets/images/logo-mark.svg" alt="" width="23" height="23"></span>
+        <span><span class="brand-word">LOYHALINK</span><span class="brand-tag">ADMIN · MODERATSIYA</span></span>
+      </a>
+      <div class="nav-actions admin-user" id="adminUser"></div>
+    </div>
+  </header>
+
+  <main class="section admin-main">
+    <div class="container">
+      <!-- Kirish holati (kirmagan / ruxsat yo'q) -->
+      <section id="gate" class="admin-gate" aria-live="polite">
+        <div class="admin-gate-card"><p class="section-copy">Yuklanmoqda…</p></div>
+      </section>
+
+      <!-- Admin paneli -->
+      <section id="panel" hidden>
+        <div class="section-head">
+          <div><div class="section-kicker">Moderatsiya</div><h1 class="section-title">Admin panel</h1>
+          <p class="section-copy">E’lonlarni tasdiqlang, rad eting (sabab bilan), tahrirlang yoki o‘chiring. Platforma pilot bosqichida, to‘lov qabul qilinmaydi.</p></div>
+        </div>
+        <nav class="admin-tabs chips" role="tablist" aria-label="Bo‘limlar">
+          <button class="chip active" type="button" role="tab" data-tab="stats">Statistika</button>
+          <button class="chip" type="button" role="tab" data-tab="projects">Loyihalar</button>
+          <button class="chip" type="button" role="tab" data-tab="products">Mahsulotlar</button>
+          <button class="chip" type="button" role="tab" data-tab="talents">Mutaxassislar</button>
+          <button class="chip" type="button" role="tab" data-tab="interests">Qiziqishlar</button>
+          <button class="chip" type="button" role="tab" data-tab="users">Foydalanuvchilar</button>
+        </nav>
+        <div id="adminContent"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="presentation"><section class="modal" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h3 id="modalTitle">LOYHALINK</h3><button class="modal-close" type="button" aria-label="Yopish">×</button></div><div class="modal-body" id="modalBody"></div></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

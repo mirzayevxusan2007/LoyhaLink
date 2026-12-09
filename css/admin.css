@@ -1,0 +1,36 @@
+/* ============================================================
+   LOYHALINK — Admin panel uslublari
+   ============================================================ */
+.admin-main{min-height:calc(100vh - 76px);padding-top:46px}
+.admin-user{font-size:11px;color:#aaa8c9;gap:10px}
+
+.admin-gate{display:grid;place-items:center;min-height:50vh}
+.admin-gate-card{max-width:560px;text-align:center;display:grid;gap:14px;justify-items:center;background:linear-gradient(145deg,rgba(27,26,62,.92),rgba(16,16,41,.96));border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:36px 28px}
+.admin-gate-card .section-copy{margin:0}
+.admin-tabs{margin-bottom:22px}
+.admin-toolbar{flex-wrap:wrap}
+.admin-toolbar .search-field{min-width:220px}
+.admin-toolbar .search-field input{font-size:12px}
+.admin-list{display:grid;gap:10px}
+.admin-count{font-size:10px;color:#8a88ad;font-weight:800;letter-spacing:.5px}
+.admin-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;background:linear-gradient(145deg,rgba(27,26,62,.92),rgba(16,16,41,.96));border:1px solid rgba(255,255,255,.09);border-radius:15px;padding:15px 16px}
+.admin-row-main{display:grid;gap:4px;min-width:0}
+.admin-row-main.with-photo{display:flex;align-items:center;gap:12px}
+.admin-row-title{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.admin-row-title strong{color:#fff;font-size:13px;overflow-wrap:anywhere}
+.admin-row small{color:#9d9abb;font-size:10px;overflow-wrap:anywhere}
+.admin-message{margin:6px 0 0;font-size:11px;color:#d4d1ee;background:rgba(255,255,255,.04);border-radius:9px;padding:9px 11px}
+.admin-row .row-actions{flex:none;max-width:52%}
+.btn.danger{color:#ff9fb8}.btn.danger:hover{color:#fff}
+.admin-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:22px}
+.admin-stats .dashboard-tile strong{font-size:28px}
+.tile-hint{display:block;font-size:9px;color:#8a88ad;margin-top:3px}
+.admin-table{width:100%;border-collapse:collapse;font-size:12px;background:rgba(255,255,255,.03);border-radius:14px;overflow:hidden}
+.admin-table th,.admin-table td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;color:#cfccea}
+.admin-table th{color:#fff;font-size:11px;background:rgba(255,255,255,.04)}
+.link-btn{border:0;background:transparent;color:#b5a1ff;font-weight:800;padding:0}
+.kv-list{display:grid;gap:10px;margin:8px 0 6px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:12px;font-size:12px;color:#dcd9f5;border-bottom:1px solid rgba(255,255,255,.06);padding-bottom:9px}
+.kv small{color:#8f8db0;font-size:10px;font-weight:800}
+@media(max-width:1050px){.admin-stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:780px){.admin-row{flex-direction:column}.admin-row .row-actions{max-width:none;justify-content:flex-start}.admin-stats{grid-template-columns:1fr 1fr}.kv{grid-template-columns:1fr;gap:3px}.admin-user span{display:none}}

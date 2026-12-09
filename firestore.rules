@@ -1,0 +1,270 @@
+rules_version = '2';
+
+// ============================================================
+// LOYHALINK — Firestore xavfsizlik qoidalari
+// Asosiy tamoyillar:
+//  • Ommaga faqat status == 'approved' e'lonlar ko'rinadi.
+//  • Foydalanuvchi faqat o'z hujjatlarini yaratadi/o'qiydi; yangi e'lon har doim 'pending'.
+//  • `status`, `rejectReason`ni faqat admin o'zgartiradi.
+//  • Admin: quyidagi ADMIN ro'yxati YOKI `admins/{email}` hujjati (email tasdiqlangan bo'lishi shart).
+//  • Kunlik limit: rateLimits/{uid}_{tur} hisoblagichi e'lon bilan bir batch'da oshirilishi shart.
+// ============================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Umumiy funksiyalar ----------
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function email() { return request.auth.token.email.lower(); }
+
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && (
+          // ↓↓↓ Admin email(lar)ingizni shu yerga yozing (kichik harflarda) ↓↓↓
+          email() in ['admin@example.com']
+          || exists(/databases/$(database)/documents/admins/$(email()))
+        );
+    }
+
+    function str(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+    function optStr(d, k, max) { return !(k in d) || d[k] == null || str(d[k], 0, max); }
+    function isNew(d) { return d.status == 'pending' && d.rejectReason == null && d.createdAt == request.time && d.ownerUid == uid(); }
+
+    // E'lon rasmi faqat egasining papkasida va hujjat ID'si bilan nomlangan bo'lishi kerak
+    function validImagePath(d, col, id) {
+      return !('imagePath' in d) || d.imagePath == null
+        || d.imagePath.matches('uploads/' + uid() + '/' + col + '/' + id + '[.](jpg|png|webp)');
+    }
+
+    // Kunlik limit hisoblagichi shu e'lon uchun (shu batch ichida) yangilanganini tekshirish
+    function limitTouched(kind, col, id) {
+      let rl = getAfter(/databases/$(database)/documents/rateLimits/$(uid() + '_' + kind)).data;
+      return rl.lastCol == col && rl.lastId == id;
+    }
+
+    // Admin tahriri: egasi, yaratilgan vaqt o'zgarmaydi; rad etishda sabab majburiy
+    function validAdminUpdate() {
+      let d = request.resource.data;
+      return isAdmin()
+        && d.ownerUid == resource.data.ownerUid
+        && d.createdAt == resource.data.createdAt
+        && d.status in ['pending', 'approved', 'rejected']
+        && (d.status != 'rejected' || str(d.rejectReason, 3, 500));
+    }
+
+    // O'qish: ommaga faqat tasdiqlangan; egasi o'zinikini; admin hammasini
+    function canReadListing() {
+      return resource.data.status == 'approved'
+        || (signedIn() && resource.data.ownerUid == uid())
+        || isAdmin();
+    }
+    // Egasi faqat tasdiqlanmagan e'lonini o'chira oladi
+    function canDeleteListing() {
+      return isAdmin() || (signedIn() && resource.data.ownerUid == uid() && resource.data.status != 'approved');
+    }
+
+    // ---------- Foydalanuvchilar ----------
+    match /users/{userId} {
+      allow read: if (signedIn() && uid() == userId) || isAdmin();
+      allow create: if signedIn() && uid() == userId
+        && request.resource.data.keys().hasOnly(['name', 'email', 'photoURL', 'createdAt', 'consentAt', 'consentVersion', 'lastLoginAt'])
+        && str(request.resource.data.name, 0, 100)
+        && request.resource.data.email == email()
+        && (request.resource.data.photoURL == null || str(request.resource.data.photoURL, 0, 1000))
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.consentAt == request.time
+        && str(request.resource.data.consentVersion, 1, 20);
+      // Foydalanuvchi faqat ism, rasm va kirish vaqtini yangilay oladi
+      allow update: if signedIn() && uid() == userId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'photoURL', 'lastLoginAt'])
+        && str(request.resource.data.name, 0, 100)
+        && (request.resource.data.photoURL == null || str(request.resource.data.photoURL, 0, 1000))
+        && request.resource.data.lastLoginAt == request.time;
+      allow delete: if isAdmin();
+
+      // Saqlangan e'lonlar: users/{uid}/saved/{tur_id}
+      match /saved/{key} {
+        allow read, delete: if signedIn() && uid() == userId;
+        allow create, update: if signedIn() && uid() == userId
+          && request.resource.data.keys().hasOnly(['type', 'itemId', 'title', 'savedAt'])
+          && request.resource.data.type in ['projects', 'products', 'talents']
+          && str(request.resource.data.itemId, 1, 64)
+          && key == request.resource.data.type + '_' + request.resource.data.itemId
+          && str(request.resource.data.title, 0, 120)
+          && request.resource.data.savedAt == request.time;
+      }
+    }
+
+    // ---------- Adminlar ro'yxati (faqat Firebase Console orqali to'ldiriladi) ----------
+    match /admins/{adminEmail} {
+      allow read: if isAdmin() || (signedIn() && adminEmail == email());
+      allow write: if false;
+    }
+
+    // ---------- Loyihalar ----------
+    match /projects/{id} {
+      allow read: if canReadListing();
+      allow create: if signedIn() && validProject(request.resource.data) && limitTouched('submit', 'projects', id);
+      allow update: if validAdminUpdate();
+      allow delete: if canDeleteListing();
+
+      function validProject(d) {
+        return d.keys().hasOnly(['title', 'category', 'supportType', 'problem', 'goal', 'amount', 'deadline', 'ownerName', 'imagePath', 'ownerUid', 'status', 'rejectReason', 'createdAt'])
+          && d.keys().hasAll(['title', 'category', 'supportType', 'problem', 'goal', 'deadline', 'ownerName', 'ownerUid', 'status', 'createdAt'])
+          && isNew(d)
+          && str(d.title, 3, 90)
+          && d.category in ['education', 'technology', 'social', 'ecology']
+          && d.supportType in ['grant', 'sponsorship', 'preorder', 'skill']
+          && str(d.problem, 20, 1500)
+          && str(d.goal, 10, 1000)
+          && (!('amount' in d) || d.amount == null || (d.amount is int && d.amount >= 0 && d.amount <= 100000000000))
+          && d.deadline is timestamp && d.deadline > request.time && d.deadline < request.time + duration.value(370, 'd')
+          && str(d.ownerName, 1, 80)
+          && validImagePath(d, 'projects', id);
+      }
+
+      // Aloqa ma'lumoti — faqat egasi va admin ko'radi
+      match /private/{docId} {
+        allow read: if isAdmin() || (signedIn() && get(/databases/$(database)/documents/projects/$(id)).data.ownerUid == uid());
+        allow create: if signedIn() && docId == 'info'
+          && !exists(/databases/$(database)/documents/projects/$(id))
+          && getAfter(/databases/$(database)/documents/projects/$(id)).data.ownerUid == uid()
+          && request.resource.data.keys().hasOnly(['contact'])
+          && str(request.resource.data.contact, 3, 200);
+        // Admin tahrirlashda aloqa ma'lumotini yaratishi/yangilashi mumkin
+        allow create, update: if isAdmin() && request.resource.data.keys().hasOnly(['contact']) && str(request.resource.data.contact, 3, 200);
+        allow delete: if isAdmin() || (signedIn() && get(/databases/$(database)/documents/projects/$(id)).data.ownerUid == uid()
+          && get(/databases/$(database)/documents/projects/$(id)).data.status != 'approved');
+      }
+    }
+
+    // ---------- Raqamli mahsulotlar ----------
+    match /products/{id} {
+      allow read: if canReadListing();
+      allow create: if signedIn() && validProduct(request.resource.data) && limitTouched('submit', 'products', id);
+      allow update: if validAdminUpdate();
+      allow delete: if canDeleteListing();
+
+      function validProduct(d) {
+        return d.keys().hasOnly(['title', 'category', 'format', 'price', 'description', 'ownerName', 'copyrightConfirmed', 'imagePath', 'ownerUid', 'status', 'rejectReason', 'createdAt'])
+          && d.keys().hasAll(['title', 'category', 'format', 'price', 'description', 'ownerName', 'copyrightConfirmed', 'ownerUid', 'status', 'createdAt'])
+          && isNew(d)
+          && str(d.title, 3, 90)
+          && d.category in ['presentation', 'education', 'business', 'design']
+          && d.format in ['PDF', 'PPTX', 'Excel / XLSX', 'Word / DOCX', 'Canva / Figma', 'Notion', 'Video / Kurs', 'Boshqa']
+          && d.price is int && d.price >= 0 && d.price <= 1000000000
+          && str(d.description, 20, 1500)
+          && str(d.ownerName, 1, 80)
+          && d.copyrightConfirmed == true          // mualliflik huquqi tasdiqlanishi majburiy
+          && validImagePath(d, 'products', id);
+      }
+    }
+
+    // ---------- Mutaxassislar ----------
+    match /talents/{id} {
+      allow read: if canReadListing();
+      allow create: if signedIn() && validTalent(request.resource.data) && limitTouched('submit', 'talents', id);
+      allow update: if validAdminUpdate();
+      allow delete: if canDeleteListing();
+
+      function validTalent(d) {
+        return d.keys().hasOnly(['name', 'skill', 'experience', 'tags', 'ownerUid', 'status', 'rejectReason', 'createdAt'])
+          && d.keys().hasAll(['name', 'skill', 'experience', 'ownerUid', 'status', 'createdAt'])
+          && isNew(d)
+          && str(d.name, 1, 60)
+          && d.skill in ['dev', 'design', 'marketing', 'translation', 'finance', 'other']
+          && str(d.experience, 20, 1000)
+          && optStr(d, 'tags', 140);
+      }
+
+      match /private/{docId} {
+        allow read: if isAdmin() || (signedIn() && get(/databases/$(database)/documents/talents/$(id)).data.ownerUid == uid());
+        allow create: if signedIn() && docId == 'info'
+          && !exists(/databases/$(database)/documents/talents/$(id))
+          && getAfter(/databases/$(database)/documents/talents/$(id)).data.ownerUid == uid()
+          && request.resource.data.keys().hasOnly(['contact'])
+          && str(request.resource.data.contact, 3, 200);
+        // Admin tahrirlashda aloqa ma'lumotini yaratishi/yangilashi mumkin
+        allow create, update: if isAdmin() && request.resource.data.keys().hasOnly(['contact']) && str(request.resource.data.contact, 3, 200);
+        allow delete: if isAdmin() || (signedIn() && get(/databases/$(database)/documents/talents/$(id)).data.ownerUid == uid()
+          && get(/databases/$(database)/documents/talents/$(id)).data.status != 'approved');
+      }
+    }
+
+    // ---------- Qiziqish bildirishlar ----------
+    match /interests/{id} {
+      // Yuboruvchi, e'lon egasi va admin o'qiy oladi
+      allow read: if isAdmin() || (signedIn() && (resource.data.fromUid == uid() || resource.data.targetOwnerUid == uid()));
+      allow create: if signedIn() && validInterest(request.resource.data) && limitTouched('interest', 'interests', id);
+      allow update: if false;
+      allow delete: if isAdmin();
+
+      function validInterest(d) {
+        return d.keys().hasOnly(['targetType', 'targetId', 'targetTitle', 'targetOwnerUid', 'fromUid', 'fromEmail', 'fromName', 'contact', 'message', 'createdAt'])
+          && d.fromUid == uid()
+          && d.fromEmail == email()
+          && str(d.fromName, 1, 80)
+          && str(d.contact, 3, 200)
+          && str(d.message, 5, 1000)
+          && d.createdAt == request.time
+          && validTarget(d);
+      }
+      // Maqsad e'lon mavjud, tasdiqlangan va egasi/nomi to'g'ri ko'rsatilgan bo'lishi kerak
+      function validTarget(d) {
+        return (d.targetType == 'platform' && d.targetId == null && d.targetOwnerUid == null && str(d.targetTitle, 1, 120))
+          || (d.targetType in ['projects', 'products', 'talents'] && targetOk(d, get(/databases/$(database)/documents/$(d.targetType)/$(d.targetId)).data));
+      }
+      function targetOk(d, t) {
+        return t.status == 'approved'
+          && d.targetOwnerUid == t.ownerUid
+          && d.targetTitle == (d.targetType == 'talents' ? t.name : t.title);
+      }
+    }
+
+    // ---------- Kunlik limit hisoblagichlari ----------
+    // Hujjat ID: {uid}_submit (5 ta / 24 soat) yoki {uid}_interest (20 ta / 24 soat)
+    match /rateLimits/{key} {
+      allow read: if (signedIn() && (key == uid() + '_submit' || key == uid() + '_interest')) || isAdmin();
+      allow create, update: if signedIn() && validLimit(key, request.resource.data);
+      allow delete: if isAdmin();
+
+      function maxFor(key) { return key == uid() + '_submit' ? 5 : 20; }
+      function colOk(key, col) {
+        return (key == uid() + '_submit' && col in ['projects', 'products', 'talents'])
+          || (key == uid() + '_interest' && col == 'interests');
+      }
+      function validLimit(key, d) {
+        return d.keys().hasOnly(['count', 'windowStart', 'lastCol', 'lastId'])
+          && colOk(key, d.lastCol)
+          && d.lastId is string
+          // Hisoblagich faqat yangi hujjat yaratilayotgan batch ichida o'zgaradi
+          && !exists(/databases/$(database)/documents/$(d.lastCol)/$(d.lastId))
+          && existsAfter(/databases/$(database)/documents/$(d.lastCol)/$(d.lastId))
+          && (resetOk(d) || incrementOk(key, d));
+      }
+      // 24 soat o'tgan bo'lsa (yoki birinchi marta) — hisob 1 dan boshlanadi
+      function resetOk(d) {
+        return (resource == null || request.time > resource.data.windowStart + duration.value(24, 'h'))
+          && d.count == 1 && d.windowStart == request.time;
+      }
+      function incrementOk(key, d) {
+        return resource != null
+          && d.windowStart == resource.data.windowStart
+          && d.count == resource.data.count + 1
+          && d.count <= maxFor(key);
+      }
+    }
+
+    // ---------- Yangiliklarga obuna ----------
+    match /newsletter/{userId} {
+      allow read: if (signedIn() && uid() == userId) || isAdmin();
+      allow create, update: if signedIn() && uid() == userId
+        && request.resource.data.keys().hasOnly(['email', 'createdAt'])
+        && str(request.resource.data.email, 5, 120)
+        && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+[.][^@\\s]+$')
+        && request.resource.data.createdAt == request.time;
+      allow delete: if (signedIn() && uid() == userId) || isAdmin();
+    }
+  }
+}

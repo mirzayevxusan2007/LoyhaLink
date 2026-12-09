@@ -1,0 +1,10 @@
+# Maxfiy kalitlar — HECH QACHON commit qilmang
+serviceAccount*.json
+*-firebase-adminsdk-*.json
+.env
+
+node_modules/
+.firebase/
+firebase-debug*.log
+firestore-debug.log
+*.log

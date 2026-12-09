@@ -1,0 +1,22 @@
+{
+  "name": "loyhalink",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LOYHALINK — pilot platforma (Firebase). Bu fayl faqat seed skripti va testlar uchun; sayt o'zi build talab qilmaydi.",
+  "type": "module",
+  "scripts": {
+    "emulators": "firebase emulators:start --only auth,firestore,storage,hosting --project demo-loyhalink",
+    "test:rules": "firebase emulators:exec --only firestore,storage --project demo-loyhalink \"node --test tests/rules.test.mjs\"",
+    "seed": "node scripts/seed.mjs",
+    "seed:emulator": "node scripts/seed.mjs --emulator",
+    "seed:clear": "node scripts/seed.mjs --clear",
+    "deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes,storage",
+    "deploy": "firebase deploy"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase": "^13.4.0",
+    "firebase-admin": "^13.6.0",
+    "firebase-tools": "^15.0.0"
+  }
+}

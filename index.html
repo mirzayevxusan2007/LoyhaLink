@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://firebasestorage.googleapis.com; frame-src 'self' https://*.firebaseapp.com https://*.web.app https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09091d">
+  <meta name="description" content="LOYHALINK — loyihalar uchun qo‘llab-quvvatlash, bilim yaratuvchilar uchun raqamli bozor va iste’dodlar uchun hamkorlik maydoni.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>LOYHALINK — G‘oya. Bilim. Imkoniyat.</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="announcement">
+    <div class="container announcement-inner">
+      <span><strong>PILOT</strong> — Platforma pilot bosqichida, to‘lov qabul qilinmaydi.</span>
+      <div class="announcement-right"><span>O‘zbekiston bo‘ylab</span><a href="#how">Platforma qanday ishlaydi? →</a></div>
+    </div>
+  </div>
+  <div class="config-warning" id="configWarning" hidden><strong>Firebase sozlanmagan:</strong> js/firebase-config.js fayliga konfiguratsiyani joylang (docs/QOLLANMA.md).</div>
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand" aria-label="LOYHALINK bosh sahifa">
+        <span class="brand-symbol"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 18.5V5.5h3.1v10.2h6.1v2.8H5Z" fill="currentColor"/><path d="m13.1 6.3 5.9 5.7-5.9 5.7v-3.8l2-1.9-2-1.9V6.3Z" fill="currentColor"/><path d="M18.9 5.5h-3v2.9h3V5.5Z" fill="currentColor" opacity=".65"/></svg></span>
+        <span><span class="brand-word">LOYHALINK</span><span class="brand-tag">IDEAS · FUNDING · KNOWLEDGE</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Asosiy navigatsiya">
+        <a href="#marketplace">Marketplace</a><a href="#projects">Loyihalar</a><a href="#talents">Mutaxassislar</a><a href="#how">Qanday ishlaydi?</a><a href="#about">Biz haqimizda</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-action="dashboard" aria-label="Mening sahifam" title="Mening sahifam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h7"/></svg></button>
+        <button class="btn btn-text login-btn" type="button" id="accountBtn" data-action="account">Kirish</button>
+        <button class="btn btn-primary" type="button" data-action="create">Boshlash <span aria-hidden="true">↗</span></button>
+        <button class="icon-btn menu-toggle" type="button" id="menuToggle" aria-label="Menyuni ochish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero hero-v2">
+      <div class="hero-gridlines" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> DISCOVER · BACK · BUILD</div>
+          <h1>G‘oyaga <em>ishoning.</em><br>Imkoniyatni birga yarating.</h1>
+          <p class="hero-lead">Istiqbolli loyihalarni kashf eting, o‘zingiz yaratgan raqamli mahsulotlarni soting va kerakli insonlar bilan bir jamoaga aylaning. G‘oya boshlanishi uchun kerak bo‘lgan hamma narsa — bir joyda.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Loyihalarni ko‘rish <span>↗</span></a>
+            <a class="btn btn-light" href="#marketplace"><span class="play-mini">▶</span> Marketplace’ni kashf etish</a>
+          </div>
+          <div class="hero-proof">
+            <div class="avatar-stack" aria-hidden="true"><span>AK</span><span>MD</span><span>SA</span><span>+8</span></div>
+            <div><b>Bir g‘oya — ko‘plab imkoniyat.</b><small>Yaratuvchilar, qo‘llab-quvvatlovchilar va mutaxassislar uchrashadigan maydon.</small></div>
+          </div>
+          <div class="hero-microstats">
+            <div><strong>03</strong><span>yo‘nalish</span></div><i></i><div><strong>01</strong><span>ekotizim</span></div><i></i><div><strong>∞</strong><span>imkoniyat</span></div>
+          </div>
+        </div>
+        <div class="hero-art hero-art-v2" aria-label="LOYHALINK platformasining vizual namoyishi">
+          <div class="art-halo halo-one"></div><div class="art-halo halo-two"></div><div class="art-floor"></div>
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="idea-core">
+            <div class="core-ring ring-a"></div><div class="core-ring ring-b"></div>
+            <div class="core-sphere"><div class="sphere-shine"></div><div class="sphere-symbol">✦</div></div>
+            <div class="core-base"></div>
+          </div>
+          <div class="creator-figure" aria-hidden="true">
+            <svg viewBox="0 0 360 430" role="img" aria-label="Kelajak g‘oyalarini yaratayotgan abstrakt 3D personaj">
+              <defs>
+                <linearGradient id="bodyGrad" x1=".1" y1="0" x2=".9" y2="1"><stop stop-color="#93a8ff"/><stop offset=".43" stop-color="#6554f3"/><stop offset="1" stop-color="#2822a4"/></linearGradient>
+                <linearGradient id="armGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c2b9ff"/><stop offset=".5" stop-color="#786cff"/><stop offset="1" stop-color="#3530be"/></linearGradient>
+                <radialGradient id="headGrad" cx=".28" cy=".2" r=".9"><stop stop-color="#ffe2d7"/><stop offset=".42" stop-color="#c6a4ff"/><stop offset="1" stop-color="#7062d9"/></radialGradient>
+                <linearGradient id="visorGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#282452"/><stop offset="1" stop-color="#10102a"/></linearGradient>
+                <linearGradient id="shineGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                <filter id="svgShadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="11"/></filter>
+              </defs>
+              <ellipse cx="180" cy="397" rx="110" ry="19" fill="#3427c9" opacity=".4" filter="url(#svgShadow)"/>
+              <path d="M111 236 C76 222 55 196 53 158 C52 144 61 135 74 137 C87 139 90 155 93 168 C98 190 114 196 136 201Z" fill="url(#armGrad)" stroke="#aba4ff" stroke-opacity=".4" stroke-width="3"/>
+              <path d="M248 236 C283 222 305 196 307 158 C308 144 299 135 286 137 C273 139 270 155 267 168 C262 190 246 196 224 201Z" fill="url(#armGrad)" stroke="#aba4ff" stroke-opacity=".4" stroke-width="3"/>
+              <path d="M112 222 C119 198 142 187 180 187 C218 187 241 198 248 222 L277 354 C280 370 268 382 250 385 L110 385 C92 382 80 370 83 354Z" fill="url(#bodyGrad)" stroke="#aaa6ff" stroke-opacity=".35" stroke-width="3"/>
+              <path d="M126 225 C141 212 158 207 180 207 C202 207 219 212 234 225 L216 282 L144 282Z" fill="#b9b6ff" opacity=".17"/>
+              <path d="M153 182 L153 151 L207 151 L207 182 C201 201 159 201 153 182Z" fill="#9b89ed"/>
+              <ellipse cx="180" cy="117" rx="64" ry="72" fill="url(#headGrad)" stroke="#e1ccff" stroke-opacity=".5" stroke-width="2"/>
+              <path d="M126 111 C130 72 153 49 185 51 C218 52 238 79 237 112 C215 93 198 91 180 95 C160 100 144 109 126 111Z" fill="#28214f"/>
+              <path d="M136 111 C151 98 167 93 184 93 C202 93 218 99 229 111 L225 132 C217 146 202 154 182 154 C161 154 146 145 139 132Z" fill="url(#visorGrad)" stroke="#b9aaff" stroke-opacity=".38" stroke-width="2"/>
+              <ellipse cx="163" cy="122" rx="6" ry="8" fill="#a9f4ff"/><ellipse cx="200" cy="122" rx="6" ry="8" fill="#a9f4ff"/>
+              <path d="M169 138 Q181 145 194 138" fill="none" stroke="#a9f4ff" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M180 45 L180 28" stroke="#9e8dff" stroke-width="4" stroke-linecap="round"/><circle cx="180" cy="23" r="7" fill="#ffb7f0"/>
+              <circle cx="50" cy="144" r="18" fill="url(#headGrad)"/><circle cx="310" cy="144" r="18" fill="url(#headGrad)"/>
+              <path d="M117 264 Q139 278 151 310" stroke="url(#shineGrad)" stroke-width="9" fill="none" stroke-linecap="round" opacity=".55"/>
+              <path d="M243 264 Q224 278 211 310" stroke="#d8d2ff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".22"/>
+              <path d="M135 386 L129 408 L164 408 L174 386 M225 386 L231 408 L196 408 L186 386" fill="#242071"/>
+            </svg>
+          </div>
+          <div class="float-card float-project">
+            <div class="float-card-top"><span class="live-dot"></span> NAMUNA LOYIHA</div>
+            <div class="float-project-row"><span class="project-glyph">A</span><div><strong>AIRWISE</strong><small>Smart campus · Technology</small></div><span class="arrow-round">↗</span></div>
+            <div class="float-progress"><span></span></div><div class="float-foot"><span>8.4 mln so‘m · namuna</span><b>56%</b></div>
+          </div>
+          <div class="float-card float-market">
+            <div class="market-icon-stack"><span class="mini-file file-ppt">P</span><span class="mini-file file-pdf">PDF</span><span class="mini-file file-xls">X</span></div>
+            <div><strong>Digital marketplace</strong><small>Knowledge has value.</small></div><span class="market-spark">✦</span>
+          </div>
+          <div class="mini-device" aria-hidden="true">
+            <div class="device-island"></div>
+            <div class="device-brand"><span>ll</span><b>LOYHALINK</b><small>DISCOVER</small></div>
+            <div class="device-kicker">FEATURED IDEA</div>
+            <div class="device-title">Your next<br><em>big idea.</em></div>
+            <div class="device-art"><span>✦</span><i></i><b></b></div>
+            <div class="device-cta">Explore projects <span>↗</span></div>
+            <div class="device-home"></div>
+          </div>
+          <div class="float-pill pill-top"><span>✧</span> YOUR NEXT BIG IDEA</div>
+          <div class="float-pill pill-bottom"><span class="pill-avatars">●●●</span> Built together</div>
+          <div class="art-spark spark-a">✦</div><div class="art-spark spark-b">✧</div><div class="art-spark spark-c">+</div>
+        </div>
+      </div>
+      <div class="hero-bottom-line"><div class="container"><span>MADE FOR PEOPLE WHO BUILD THINGS</span><span class="hero-bottom-right">IDEAS&nbsp; <b>✳</b>&nbsp; PEOPLE&nbsp; <b>✳</b>&nbsp; OPPORTUNITY</span></div></div>
+    </section>
+    <div class="trust-strip"><div class="container trust-inner"><span class="trust-label">BIR PLATFORMADA UCH YO‘NALISH</span><div class="trust-items"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5l8-2 8 2v14l-8 2-8-2Z"/><path d="M12 3v18M4 5l8 2 8-2"/></svg> Loyihalar</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5v-13Z"/><path d="M8 8h8M8 12h8"/></svg> Bilim bozori</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.5a3 3 0 0 1 0 5.8M18 14a4 4 0 0 1 3 4v2"/></svg> Hamkorlik</span></div></div></div>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head"><div><div class="section-kicker">Nega LOYHALINK?</div><h2 class="section-title">Imkoniyatlar tarqoq emas,<br>bir joyda bo‘lsin.</h2><p class="section-copy">Yaxshi fikrni amalga oshirish uchun faqat mablag‘ emas, bilim, auditoriya, ishonchli hamkor va to‘g‘ri vositalar ham kerak. LOYHALINK ana shu resurslarni bog‘lashga xizmat qiladi.</p></div></div>
+        <div class="value-grid">
+          <article class="value-card"><div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div><h3>G‘oyalarni rivojlantirish</h3><p>Loyiha mualliflari tashabbusini tanishtiradi, homiy, grant, hamkor yoki dastlabki mijozlarni topishga intiladi.</p></article>
+          <article class="value-card"><div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5v-13Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3>Bilimni qadrlash</h3><p>Mualliflar o‘zlari yaratgan taqdimot, shablon, qo‘llanma va boshqa raqamli mahsulotlarni taklif etadi.</p></article>
+          <article class="value-card"><div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.5a3 3 0 0 1 0 5.8M18 14a4 4 0 0 1 3 4v2"/></svg></div><h3>Hamkorlikni topish</h3><p>Dasturchi, dizayner, tarjimon, marketolog va ko‘ngillilar loyihalarga o‘z ko‘nikmasi bilan qo‘shilishi mumkin.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="marketplace">
+      <div class="container">
+        <div class="section-head"><div><div class="section-kicker">Digital marketplace</div><h2 class="section-title">Yaratilgan bilim —<br>qiymatga ega mahsulot.</h2><p class="section-copy">Taqdimotlar, o‘quv materiallari, dizayn shablonlari va amaliy vositalarni toping. O‘zingiz yaratgan original mahsulotni hamjamiyat bilan ulashing.</p></div><button class="btn btn-dark" type="button" data-action="new-product">Mahsulot joylash <span>＋</span></button></div>
+        <div class="market-layout">
+          <aside class="side-filter"><div class="filter-title">Kategoriyalar</div><div class="filter-list" id="productFilters"><button class="filter-option active" data-filter="all">Barcha mahsulotlar <span class="filter-count">··</span></button><button class="filter-option" data-filter="presentation">PowerPoint <span class="filter-count">··</span></button><button class="filter-option" data-filter="education">Ta’lim <span class="filter-count">··</span></button><button class="filter-option" data-filter="business">Biznes <span class="filter-count">··</span></button><button class="filter-option" data-filter="design">Dizayn <span class="filter-count">··</span></button></div><div class="filter-divider"></div><p class="filter-help">Faqat o‘zingiz yaratgan yoki sotish va tarqatish huquqiga ega bo‘lgan materiallarni joylashtiring.</p></aside>
+          <div class="market-main">
+            <div class="toolbar"><label class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="productSearch" type="search" placeholder="Mahsulot, muallif yoki mavzuni qidiring..." aria-label="Mahsulotlarni qidirish"></label><select class="select-field" id="productSort" aria-label="Mahsulotlarni saralash"><option value="featured">Tavsiya etilgan</option><option value="low">Narx: arzonidan</option><option value="high">Narx: qimmatidan</option><option value="az">Nomi: A–Z</option></select></div>
+            <div class="product-grid" id="productGrid" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head"><div><div class="section-kicker">Project funding</div><h2 class="section-title">G‘oya bor. Endi unga<br>imkoniyat kerak.</h2><p class="section-copy">Ta’limiy, ijtimoiy, ekologik va texnologik tashabbuslarni kashf eting. Har bir loyiha o‘z maqsadi, moliyalashtirish turi va kutilayotgan natijasini ochiq ko‘rsatishi kerak.</p></div><button class="btn btn-primary" type="button" data-action="new-project">Loyihamni joylash <span>＋</span></button></div>
+        <div class="chips" id="projectFilters"><button class="chip active" data-filter="all">Barchasi</button><button class="chip" data-filter="education">Ta’lim</button><button class="chip" data-filter="technology">Texnologiya</button><button class="chip" data-filter="social">Ijtimoiy</button><button class="chip" data-filter="ecology">Ekologiya</button></div>
+        <div class="toolbar"><label class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="projectSearch" type="search" placeholder="Loyiha yoki yo‘nalishni qidiring..." aria-label="Loyihalarni qidirish"></label><select class="select-field" id="projectSort" aria-label="Loyihalarni saralash"><option value="featured">Tavsiya etilgan</option><option value="deadline">Muddati yaqinlari</option><option value="amount">Summa: kichigidan</option></select></div>
+        <div class="project-grid" id="projectGrid" aria-live="polite"></div>
+        <div class="demo-ribbon section-ribbon"><strong>Diqqat:</strong> Platforma pilot bosqichida, to‘lov qabul qilinmaydi. Ko‘rsatilgan summa va progresslar faqat ma’lumot uchun; “NAMUNA” belgili e’lonlar namunaviy hisoblanadi.</div>
+      </div>
+    </section>
+
+    <section class="campaign-band">
+      <div class="container campaign-inner">
+        <div><div class="section-kicker">Moliyalashtirishning turli yo‘llari</div><h2>Har bir tashabbusga<br>bir xil yechim kerak emas.</h2><p>Xayriya, homiylik, grant, oldindan buyurtma yoki bilim va xizmat bilan yordam — moliyalashtirish shakli loyiha maqsadi va huquqiy tabiatiga mos bo‘lishi kerak. LOYHALINK bu variantlarni tushunarli ko‘rsatishni maqsad qiladi.</p><div class="campaign-actions"><a class="btn btn-primary" href="#projects">Loyihalarni ko‘rish →</a><button class="btn btn-light" type="button" data-action="guide">Moliyalashtirish turlari</button></div></div>
+        <div class="campaign-points">
+          <div class="campaign-point"><span class="campaign-point-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-8-4.7-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.3-8 11-8 11Z"/></svg></span><span><strong>Xayriya va homiylik</strong><small>Ijtimoiy va beg‘araz tashabbuslarni qo‘llash</small></span></div>
+          <div class="campaign-point"><span class="campaign-point-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></span><span><strong>Grant va tanlovlar</strong><small>Mezon asosida loyiha uchun resurs ajratish</small></span></div>
+          <div class="campaign-point"><span class="campaign-point-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18l-2 13H5L3 7Z"/><path d="M8 7a4 4 0 0 1 8 0"/></svg></span><span><strong>Oldindan buyurtma</strong><small>Mahsulot tayyor bo‘lishidan oldin talabni sinash</small></span></div>
+          <div class="campaign-point"><span class="campaign-point-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></span><span><strong>Ko‘nikma bilan yordam</strong><small>Vaqt, tajriba yoki xizmat orqali hissa qo‘shish</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="talents">
+      <div class="container">
+        <div class="section-head"><div><div class="section-kicker">Talent marketplace</div><h2 class="section-title">Loyihalarga iste’dodlar<br>ham kerak.</h2><p class="section-copy">Yangi tashabbusni yolg‘iz amalga oshirish shart emas. Turli ko‘nikmalarga ega insonlar birlashib, g‘oyani ishlaydigan mahsulotga aylantirishi mumkin.</p></div><button class="btn btn-light" type="button" data-action="new-talent">Ko‘nikmamni taklif qilaman ↗</button></div>
+        <div class="chips" id="talentFilters"><button class="chip active" data-filter="all">Barchasi</button><button class="chip" data-filter="dev">Dasturlash</button><button class="chip" data-filter="design">Grafik dizayn</button><button class="chip" data-filter="marketing">Marketing</button><button class="chip" data-filter="translation">Tarjima va tahrir</button><button class="chip" data-filter="finance">Moliyaviy tahlil</button><button class="chip" data-filter="other">Boshqa</button></div>
+        <div class="toolbar"><label class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="talentSearch" type="search" placeholder="Ko‘nikma, ism yoki tegni qidiring..." aria-label="Mutaxassislarni qidirish"></label></div>
+        <div class="talent-grid" id="talentGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section how-section" id="how">
+      <div class="container"><div class="how-panel">
+        <div class="how-top"><div><div class="section-kicker">Qanday ishlaydi?</div><h2 class="section-title">G‘oyadan natijagacha<br>to‘rtta sodda qadam.</h2></div><p class="section-copy">Platforma foydalanuvchiga kerakli imkoniyatni topish va o‘z taklifini boshqalarga yetkazish uchun yo‘l ochadi.</p></div>
+        <div class="step-grid"><article class="step-card"><div class="step-index">01</div><h3>Profil va taklif</h3><p>Loyiha egasi, muallif yoki mutaxassis o‘z maqsadi va taklifini tayyorlaydi.</p></article><article class="step-card"><div class="step-index">02</div><h3>Tekshiruv va joylash</h3><p>Ma’lumotlar, huquqlar, tavsif va kerakli dalillar moderatsiyadan o‘tadi.</p></article><article class="step-card"><div class="step-index">03</div><h3>Ulanish va hamkorlik</h3><p>Foydalanuvchilar mahsulotni topadi, loyiha bilan tanishadi yoki hamkorlikka qiziqish bildiradi.</p></article><article class="step-card"><div class="step-index">04</div><h3>Jarayon va natija</h3><p>Muallif yangiliklarni ulashadi, xaridor yoki hamkor esa natijani kuzatadi.</p></article></div>
+      </div></div>
+    </section>
+
+    <section class="section section-white" id="faq">
+      <div class="container faq-layout"><div class="faq-intro"><div class="section-kicker">Ko‘p so‘raladigan savollar</div><h2 class="section-title">Savolingiz bormi?</h2><p class="section-copy">LOYHALINK konsepsiyasi, mahsulot joylash va moliyalashtirish haqida eng muhim ma’lumotlar.</p><button class="btn btn-light" style="margin-top:17px" data-action="contact">Savol yuborish ↗</button></div>
+        <div class="faq-list">
+          <div class="faq-item open"><button class="faq-question" aria-expanded="true">LOYHALINK nima? <span class="faq-plus">＋</span></button><div class="faq-answer">LOYHALINK — loyihalarni qo‘llab-quvvatlash, raqamli mahsulotlarni taklif qilish va mutaxassislarni hamkorlikka bog‘lashni ko‘zlagan platforma. Hozir u pilot bosqichida: e’lonlar moderatsiyadan o‘tgach saytda chiqadi.</div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false">Platformada kimlar mahsulot joylashi mumkin? <span class="faq-plus">＋</span></button><div class="faq-answer">O‘zi yaratgan yoki sotish va tarqatish huquqiga ega bo‘lgan material egasi. Materiallar mualliflik huquqi, aniqlik va sifat bo‘yicha tekshirilishi kerak.</div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false">Loyihamga mablag‘ yig‘ishim mumkinmi? <span class="faq-plus">＋</span></button><div class="faq-answer">Hozircha yo‘q: platforma pilot bosqichida, to‘lov qabul qilinmaydi. Loyiha sahifasidagi summa faqat ma’lumot uchun. Kelajakda xayriya, homiylik, grant va oldindan buyurtma kabi mexanizmlar tegishli huquqiy talablar asosida yo‘lga qo‘yilishi kerak.</div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false">Investitsiya evaziga ulush taklif qilish mumkinmi? <span class="faq-plus">＋</span></button><div class="faq-answer">Bu oddiy xayriya yoki e-commerce amaliyoti emas. Ulush yoki qarz asosida moliyalashtirish faqat amaldagi tartibga solish, tegishli vakolat va investorlarni himoya qilish talablari bajarilgan holda yo‘lga qo‘yilishi mumkin.</div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false">Bu saytda kiritgan ma’lumotlarim qayerga saqlanadi? <span class="faq-plus">＋</span></button><div class="faq-answer">Google orqali kirganingizda ismingiz, email va profil rasmingiz, shuningdek yuborgan e’lonlaringiz va qiziqishlaringiz Google Firebase bazasida saqlanadi. Aloqa ma’lumotlaringiz ommaga ko‘rsatilmaydi — faqat sizga, tegishli e’lon egasiga va moderatorlarga ko‘rinadi. Batafsil: <a href="privacy.html">Maxfiylik siyosati</a>.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0"><div class="container"><div class="newsletter"><div><h2>LOYHALINK yangiliklaridan xabardor bo‘ling.</h2><p>Yangi loyihalar, raqamli mahsulotlar va hamkorlik imkoniyatlari.</p></div><form class="newsletter-form" id="newsletterForm"><input type="email" name="email" placeholder="Elektron pochtangiz" required aria-label="Elektron pochta"><button class="btn btn-dark" type="submit">Obuna bo‘lish →</button></form></div></div></section>
+  </main>
+
+  <div class="demo-ribbon pilot-ribbon" role="note"><strong>PILOT BOSQICHI.</strong> Platforma pilot bosqichida, to‘lov qabul qilinmaydi. Xayriya, investitsiya yoki fayl sotish amalga oshirilmaydi — summalar faqat ma’lumot uchun. “NAMUNA” belgili e’lonlar haqiqiy emas.</div>
+  <footer><div class="container"><div class="footer-grid">
+    <div><a href="#home" class="brand footer-brand"><span class="brand-symbol"><svg viewBox="0 0 24 24" fill="none"><path d="M5 18.5V5.5h3.1v10.2h6.1v2.8H5Z" fill="currentColor"/><path d="m13.1 6.3 5.9 5.7-5.9 5.7v-3.8l2-1.9-2-1.9V6.3Z" fill="currentColor"/></svg></span><span><span class="brand-word">LOYHALINK</span><span class="brand-tag">IDEAS · FUNDING · KNOWLEDGE</span></span></a><p class="footer-note">G‘oya, bilim va imkoniyatlarni bog‘laydigan platforma. Yaxshi tashabbusga yo‘l oching.</p><div class="socials"><a href="#home" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 4.2 18.4 20c-.2 1.1-.8 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.4-.1-.6-.6-.2L6.3 14l-4.7-1.5c-1-.3-1-1 .2-1.5L20.2 3.8c.9-.3 1.7.2 1.4.4Z"/></svg></a><a href="mailto:hello@loyhalink.uz" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></div></div>
+    <div class="footer-col"><h4>Platforma</h4><a href="#marketplace">Marketplace</a><a href="#projects">Loyihalar</a><a href="#talents">Mutaxassislar</a><a href="#how">Qanday ishlaydi?</a></div>
+    <div class="footer-col"><h4>Hamjamiyat</h4><a href="#marketplace" data-action="new-product">Mahsulot joylash</a><a href="#projects" data-action="new-project">Loyiha joylash</a><a href="#faq">Savol-javob</a><a href="#about">Biz haqimizda</a></div>
+    <div class="footer-col"><h4>Aloqa</h4><a href="mailto:hello@loyhalink.uz">hello@loyhalink.uz</a><a href="#home">O‘zbekiston</a><a href="privacy.html">Maxfiylik siyosati</a><a href="privacy.html#shartlar">Foydalanish shartlari</a></div>
+  </div><div class="footer-bottom"><span>© <span id="year">2026</span> <strong>LOYHALINK</strong>. Pilot versiya.</span><span>Made for ideas that matter.</span></div></div></footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="presentation"><section class="modal" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h3 id="modalTitle">LOYHALINK</h3><button class="modal-close" type="button" aria-label="Yopish">×</button></div><div class="modal-body" id="modalBody"></div></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Statik shablonlar (JS ularni nusxalaydi; foydalanuvchi ma'lumoti yo'q) -->
+  <template id="tpl-create">
+    <p class="modal-lead">O‘zingizdagi imkoniyatga mos yo‘nalishni tanlang. Barcha e’lonlar moderatsiyadan o‘tadi.</p>
+    <div class="value-grid chooser-grid">
+      <button class="value-card" type="button" data-action="new-project"><div class="value-icon">◎</div><h3>Loyiha joylash</h3><p>G‘oya, maqsad, hamkor va resurs ehtiyojini tanishtiring.</p></button>
+      <button class="value-card" type="button" data-action="new-product"><div class="value-icon">▤</div><h3>Mahsulot joylash</h3><p>Original raqamli mahsulotingizni marketplace’ga qo‘shing.</p></button>
+    </div>
+    <div class="modal-actions"><button class="btn btn-light" type="button" data-action="new-talent">Ko‘nikmamni taklif qilaman</button></div>
+  </template>
+  <template id="tpl-guide">
+    <p class="modal-lead">Loyihaga mablag‘ yoki resurs jalb qilishda mexanizmning mohiyatini aniq ajratish muhim.</p>
+    <div class="dashboard-list"><div class="dashboard-row"><span><strong>Xayriya (Donation)</strong><small>Beg‘araz yordam. Mablag‘ qaytarilishi yoki moliyaviy daromad va’da qilinmaydi.</small></span><span class="status-pill">Beg‘araz</span></div><div class="dashboard-row"><span><strong>Homiylik (Sponsorship)</strong><small>Tashkilot yoki shaxs loyihani qo‘llab-quvvatlaydi; shartlar kelishuvda belgilanadi.</small></span><span class="status-pill">Hamkorlik</span></div><div class="dashboard-row"><span><strong>Grant (Grant)</strong><small>Muayyan mezon va maqsad asosida ajratiladigan mablag‘.</small></span><span class="status-pill">Tanlov</span></div><div class="dashboard-row"><span><strong>Oldindan buyurtma (Pre-order)</strong><small>Xaridor kelajakdagi mahsulotga oldindan buyurtma beradi; yetkazib berish shartlari aniq bo‘lishi kerak.</small></span><span class="status-pill">Savdo</span></div><div class="dashboard-row"><span><strong>Ulush / qarz asosidagi investitsiya</strong><small>Moliyaviy va huquqiy tartibga solish talab qiladigan alohida faoliyat.</small></span><span class="status-pill">Tartibga solinadi</span></div></div>
+    <div class="modal-note"><strong>Platforma pilot bosqichida, to‘lov qabul qilinmaydi.</strong> Bu umumiy ma’lumot, yuridik maslahat emas. Platformada pul yig‘ish yoki investitsiya qabul qilishdan oldin O‘zbekiston qonunchiligi va tegishli ruxsat talablarini tekshirish zarur.</div>
+  </template>
+</body>
+</html>
