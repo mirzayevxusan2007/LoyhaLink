@@ -1,13 +1,13 @@
 rules_version = '2';
 
 // ============================================================
-// LOYHALINK — Firestore xavfsizlik qoidalari
+// LOYHALINK - Firestore xavfsizlik qoidalari
 // Asosiy tamoyillar:
-//  • Ommaga faqat status == 'approved' e'lonlar ko'rinadi.
-//  • Foydalanuvchi faqat o'z hujjatlarini yaratadi/o'qiydi; yangi e'lon har doim 'pending'.
-//  • `status`, `rejectReason`ni faqat admin o'zgartiradi.
-//  • Admin: quyidagi ADMIN ro'yxati YOKI `admins/{email}` hujjati (email tasdiqlangan bo'lishi shart).
-//  • Kunlik limit: rateLimits/{uid}_{tur} hisoblagichi e'lon bilan bir batch'da oshirilishi shart.
+//  * Ommaga faqat status == 'approved' e'lonlar ko'rinadi.
+//  * Foydalanuvchi faqat o'z hujjatlarini yaratadi/o'qiydi; yangi e'lon har doim 'pending'.
+//  * `status`, `rejectReason`ni faqat admin o'zgartiradi.
+//  * Admin: quyidagi ADMIN ro'yxati YOKI `admins/{email}` hujjati (email tasdiqlangan bo'lishi shart).
+//  * Kunlik limit: rateLimits/{uid}_{tur} hisoblagichi e'lon bilan bir batch'da oshirilishi shart.
 // ============================================================
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -29,7 +29,7 @@ service cloud.firestore {
       return signedIn()
         && request.auth.token.email_verified == true
         && (
-          // ↓↓↓ Admin email(lar)ingizni shu yerga yozing (kichik harflarda) ↓↓↓
+          // vvv Admin email(lar)ingizni shu yerga yozing (kichik harflarda) vvv
           email() in ['mirzayevxusan2007@gmail.com']
           || exists(/databases/$(database)/documents/admins/$(email()))
         );
@@ -134,7 +134,7 @@ service cloud.firestore {
           && validImagePath(d, 'projects', id);
       }
 
-      // Aloqa ma'lumoti — faqat egasi va admin ko'radi
+      // Aloqa ma'lumoti - faqat egasi va admin ko'radi
       match /private/{docId} {
         allow read: if isAdmin() || (signedIn() && get(/databases/$(database)/documents/projects/$(id)).data.ownerUid == uid());
         allow create: if signedIn() && docId == 'info'
@@ -257,7 +257,7 @@ service cloud.firestore {
           && existsAfter(/databases/$(database)/documents/$(d.lastCol)/$(d.lastId))
           && (resetOk(d) || incrementOk(key, d));
       }
-      // 24 soat o'tgan bo'lsa (yoki birinchi marta) — hisob 1 dan boshlanadi
+      // 24 soat o'tgan bo'lsa (yoki birinchi marta) - hisob 1 dan boshlanadi
       function resetOk(d) {
         return (resource == null || request.time > resource.data.windowStart + duration.value(24, 'h'))
           && d.count == 1 && d.windowStart == request.time;
